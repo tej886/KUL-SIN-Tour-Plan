@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuala Lumpur to Singapore — Tour Itinerary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15221E;
+    --paper:#FBF6EC;
+    --paper-2:#F4EDDD;
+    --base:#0A2624;
+    --base-2:#0F302C;
+    --kl:#D98A2B;
+    --kl-deep:#A9650F;
+    --sg:#1E9E8F;
+    --sg-deep:#127063;
+    --muted:#6E7E76;
+    --line:#E4DCC9;
+    --line-dk:rgba(251,246,236,.16);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Spline Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;
+    font-weight:500;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(120% 90% at 12% 0%, rgba(217,138,43,.30), transparent 55%),
+      radial-gradient(120% 90% at 92% 100%, rgba(30,158,143,.32), transparent 55%),
+      linear-gradient(160deg,var(--base) 0%,var(--base-2) 100%);
+    color:var(--paper);
+    padding:74px 0 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .eyebrow{color:rgba(251,246,236,.7);}
+  .hero-route{
+    display:flex;align-items:center;gap:.55ch;flex-wrap:wrap;
+    margin:18px 0 4px;
+  }
+  .hero h1{
+    font-family:"Fraunces",serif;
+    font-weight:500;
+    font-size:clamp(2.6rem,8vw,5rem);
+    line-height:.98;
+    letter-spacing:-.01em;
+    margin:0;
+  }
+  .hero .city-kl{color:var(--kl);}
+  .hero .city-sg{color:var(--sg);}
+  .hero .arrow{
+    display:inline-block;width:clamp(34px,7vw,64px);height:3px;
+    background:linear-gradient(90deg,var(--kl),var(--sg));
+    border-radius:2px;position:relative;margin:0 .15em;vertical-align:middle;
+  }
+  .hero .arrow::after{
+    content:"";position:absolute;right:-2px;top:50%;
+    width:9px;height:9px;border-top:3px solid var(--sg);border-right:3px solid var(--sg);
+    transform:translateY(-50%) rotate(45deg);border-radius:1px;
+  }
+  .hero p.dek{
+    max-width:46ch;color:rgba(251,246,236,.78);
+    font-size:1.05rem;margin:22px 0 0;
+  }
+  .facts{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:40px;
+    border-top:1px solid var(--line-dk);
+  }
+  .fact{
+    flex:1 1 120px;padding:18px 22px 6px 0;border-right:1px solid var(--line-dk);
+  }
+  .fact:last-child{border-right:0;}
+  .fact .n{font-family:"Fraunces",serif;font-size:2rem;font-weight:500;line-height:1;color:var(--paper);}
+  .fact .l{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;
+    text-transform:uppercase;color:rgba(251,246,236,.6);margin-top:8px;}
+
+  /* ---------- PART HEADERS ---------- */
+  .part-head{padding:64px 0 8px;}
+  .part-head .eyebrow{color:var(--muted);}
+  .part-head h2{
+    font-family:"Fraunces",serif;font-weight:500;
+    font-size:clamp(1.9rem,5vw,3rem);margin:10px 0 6px;letter-spacing:-.01em;
+  }
+  .part-head .sub{color:var(--muted);max-width:54ch;margin:0;}
+  .kl-accent h2{color:var(--kl-deep);}
+  .sg-accent h2{color:var(--sg-deep);}
+  .tagrow{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;
+    padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+    background:var(--paper-2);color:#4A584F;text-transform:uppercase;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;padding:30px 0 6px 0;margin-left:8px;}
+  .timeline::before{
+    content:"";position:absolute;left:11px;top:0;bottom:14px;width:2px;border-radius:2px;
+  }
+  .timeline.kl::before{background:linear-gradient(180deg,var(--kl) 0%,var(--kl) 70%,#cf8638 100%);}
+  .timeline.sg::before{background:linear-gradient(180deg,var(--sg) 0%,var(--sg) 100%);}
+
+  .day{position:relative;padding:0 0 38px 48px;}
+  .day::before{ /* node */
+    content:"";position:absolute;left:3px;top:5px;width:18px;height:18px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--kl);box-shadow:0 0 0 4px var(--paper);
+  }
+  .timeline.sg .day::before{border-color:var(--sg);}
+
+  .day-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .day-code{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.74rem;
+    letter-spacing:.14em;padding:3px 9px;border-radius:5px;color:#fff;
+  }
+  .timeline.kl .day-code{background:var(--kl-deep);}
+  .timeline.sg .day-code{background:var(--sg-deep);}
+  .day-place{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);}
+  .day-title{
+    font-family:"Fraunces",serif;font-weight:500;font-size:1.5rem;
+    margin:8px 0 14px;line-height:1.15;letter-spacing:-.005em;
+  }
+
+  .stops{list-style:none;margin:0;padding:0;}
+  .stops li{position:relative;padding:7px 0 7px 22px;border-bottom:1px dashed var(--line);}
+  .stops li:last-child{border-bottom:0;}
+  .stops li::before{
+    content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;
+    background:transparent;border:1.5px solid var(--muted);
+  }
+  .stops li b{font-weight:600;}
+  .stops .opt{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--kl-deep);
+    border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-right:7px;vertical-align:1px;}
+  .timeline.sg .stops .opt{color:var(--sg-deep);}
+
+  .meals{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+  .meals .ml{
+    font-family:"IBM Plex Mono",monospace;font-size:.63rem;letter-spacing:.08em;
+    text-transform:uppercase;padding:4px 9px;border-radius:5px;
+    background:var(--paper-2);border:1px solid var(--line);color:#566058;
+  }
+  .meals .stay{background:#15221E;color:var(--paper);border-color:#15221E;}
+
+  /* ---------- CROSSING ---------- */
+  .crossing{
+    position:relative;margin:8px 0 4px;padding:30px 30px 30px 34px;border-radius:14px;
+    background:linear-gradient(100deg,rgba(217,138,43,.14),rgba(30,158,143,.16));
+    border:1.5px dashed #C9A86A;overflow:hidden;
+  }
+  .crossing::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,var(--kl),var(--sg));
+  }
+  .crossing .eyebrow{color:var(--kl-deep);}
+  .crossing h3{
+    font-family:"Fraunces",serif;font-weight:500;font-size:1.5rem;margin:10px 0 8px;
+  }
+  .crossing .route-line{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px;
+    font-family:"IBM Plex Mono",monospace;font-size:.82rem;
+  }
+  .crossing .route-line .pin{font-weight:600;}
+  .crossing .route-line .pin.a{color:var(--kl-deep);}
+  .crossing .route-line .pin.b{color:var(--sg-deep);}
+  .crossing .route-line .dash{flex:1;min-width:40px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--kl),var(--sg));}
+  .crossing p{margin:6px 0 0;color:#4A584F;font-size:.95rem;}
+
+  /* ---------- INCLUSIONS ---------- */
+  .panel{
+    background:var(--base);color:var(--paper);border-radius:18px;
+    padding:46px 40px;margin-top:62px;
+  }
+  .panel .eyebrow{color:rgba(251,246,236,.62);}
+  .panel h2{font-family:"Fraunces",serif;font-weight:500;font-size:1.9rem;margin:10px 0 4px;}
+  .panel .lede{color:rgba(251,246,236,.72);margin:0 0 30px;max-width:54ch;}
+  .inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+  .inc-grid h3{
+    font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.16em;
+    text-transform:uppercase;margin:0 0 14px;padding-bottom:10px;
+    border-bottom:1px solid var(--line-dk);
+  }
+  .inc-grid .kl-h{color:var(--kl);}
+  .inc-grid .sg-h{color:var(--sg);}
+  .inc-grid ul{list-style:none;margin:0;padding:0;}
+  .inc-grid li{padding:9px 0 9px 26px;position:relative;font-size:.93rem;
+    color:rgba(251,246,236,.88);border-bottom:1px solid var(--line-dk);}
+  .inc-grid li:last-child{border-bottom:0;}
+  .inc-grid li::before{
+    content:"✓";position:absolute;left:0;top:9px;font-family:"IBM Plex Mono",monospace;
+    font-size:.8rem;font-weight:600;
+  }
+  .inc-grid .kl-list li::before{color:var(--kl);}
+  .inc-grid .sg-list li::before{color:var(--sg);}
+
+  /* ---------- NOTES ---------- */
+  .notes-sec{padding:62px 0 10px;}
+  .notes-sec .eyebrow{color:var(--muted);}
+  .notes-sec h2{font-family:"Fraunces",serif;font-weight:500;font-size:1.9rem;margin:10px 0 26px;}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .note{background:var(--paper);padding:22px;}
+  .note .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--sg-deep);margin-bottom:8px;}
+  .note .v{font-size:.92rem;color:#3D483F;line-height:1.5;}
+  .note .v b{font-weight:600;color:var(--ink);}
+
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:64px;background:var(--base);color:rgba(251,246,236,.55);
+    padding:34px 0;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.06em;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer .ft-route{color:var(--paper);}
+  footer .ft-route .a{color:var(--kl);}
+  footer .ft-route .b{color:var(--sg);}
+
+  /* ---------- MOTION ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:680px){
+    .wrap{padding:0 18px;}
+    .inc-grid{grid-template-columns:1fr;gap:26px;}
+    .notes{grid-template-columns:1fr 1fr;}
+    .panel{padding:34px 22px;}
+    .hero{padding:54px 0 44px;}
+    .fact{flex:1 1 40%;}
+  }
+  @media(max-width:430px){
+    .notes{grid-template-columns:1fr;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    .reveal{opacity:1!important;transform:none!important;}
+    .hero,.panel,.crossing,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .day,.crossing,.note,.inc-grid li{break-inside:avoid;}
+    .part-head{break-before:auto;}
+    .hero{padding:34px 0;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Tour Itinerary · 7 Days / 6 Nights</div>
+      <h1><span class="city-kl">Kuala&nbsp;Lumpur</span> <span class="arrow" aria-hidden="true"></span> <span class="city-sg">Singapore</span></h1>
+      <p class="dek">Two tropical capitals, one continuous overland journey — from the highlands and heritage of Malaysia to the gardens and bayfront of Singapore.</p>
+
+      <div class="facts">
+        <div class="fact"><div class="n">2</div><div class="l">Cities</div></div>
+        <div class="fact"><div class="n">6</div><div class="l">Nights</div></div>
+        <div class="fact"><div class="n">8</div><div class="l">Touring Days</div></div>
+        <div class="fact"><div class="n">1</div><div class="l">Overland Crossing</div></div>
+        <div class="fact"><div class="n">∞</div><div class="l">Indian Meals</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- PART ONE -->
+    <div class="part-head kl-accent reveal">
+      <div class="eyebrow">Part One — Malaysia</div>
+      <h2>Kuala Lumpur</h2>
+      <p class="sub">Three nights based in the city, fanning out to Genting Highlands, the Batu Caves, and the UNESCO heritage streets of Melaka.</p>
+      <div class="tagrow">
+        <span class="chip">3 Nights · B/fast</span>
+        <span class="chip">KL Tower</span>
+        <span class="chip">Genting Cable Car</span>
+        <span class="chip">Melaka River Cruise</span>
+        <span class="chip">English Guide</span>
+      </div>
+    </div>
+
+    <div class="timeline kl">
+
+      <article class="day reveal">
+        <div class="day-head"><span class="day-code">DAY 01</span><span class="day-place">Arrival · Putrajaya</span></div>
+        <h3 class="day-title">Touchdown & the Garden City</h3>
+        <ul class="stops">
+          <li>Arrive at <b>Kuala Lumpur International Airport (KLIA)</b> and meet your guide.</li>
+          <li>Drive to the city <b>via Putrajaya</b> — a 30-minute photo stop at the Prime Minister's Office, Putra Mosque and Putrajaya Lake.</li>
+          <li>Check in at the KL hotel; evening at leisure to settle in.</li>
+        </ul>
+        <div class="meals">
+          <span class="ml">Airport Transfer</span>
+          <span class="ml stay">Overnight · Kuala Lumpur</span>
+        </div>
+      </article>
+
+      <article class="day reveal">
+        <div class="day-head"><span class="day-code">DAY 02</span><span class="day-place">City Tour</span></div>
+        <h3 class="day-title">Heart of Kuala Lumpur</h3>
+        <ul class="stops">
+          <li>Half-day city tour (4 hrs): <b>King's Palace</b> (photo stop), National Monument, Independence Square and the Sultan Abdul Samad Building.</li>
+          <li>Ascend the <b>KL Tower Observation Deck</b> for panoramic skyline views.</li>
+          <li>Evening at leisure after returning to the hotel.</li>
+        </ul>
+        <div class="meals">
+          <span class="ml">Breakfast</span><span class="ml">Lunch · Indian</span><span class="ml">Dinner · Indian</span>
+          <span class="ml stay">Overnight · Kuala Lumpur</span>
+        </div>
+      </article>
+
+      <article class="day reveal">
+        <div class="day-head"><span class="day-code">DAY 03</span><span class="day-place">Highlands</span></div>
+        <h3 class="day-title">Batu Caves & Genting</h3>
+        <ul class="stops">
+          <li>Visit <b>Batu Caves</b> — the towering golden Murugan statue and 272 rainbow steps.</li>
+          <li>Continue up to <b>Genting Highlands</b> aboard the Awana SkyWay <b>2-way cable car</b>.</li>
+          <li>Free time at the summit — casino, theme parks, SkyAvenue Mall and Premium Outlets.</li>
+          <li>Return to Kuala Lumpur in the evening.</li>
+        </ul>
+        <div class="meals">
+          <span class="ml">Breakfast</span><span class="ml">Lunch · Indian</span><span class="ml">Dinner · Indian</span>
+          <span class="ml stay">Overnight · Kuala Lumpur</span>
+        </div>
+      </article>
+
+      <article class="day reveal">
+        <div class="day-head"><span class="day-code">DAY 04</span><span class="day-place">Melaka · Departure</span></div>
+        <h3 class="day-title">Heritage Melaka, then south</h3>
+        <ul class="stops">
+          <li>Check out and head to <b>Melaka</b>, a UNESCO World Heritage city.</li>
+          <li><b>Melaka River Cruise</b>, then Dutch Square, Christ Church, St. Paul's Hill ruins and the A Famosa fort.</li>
+          <li>Browse <b>Jonker Street</b> for souvenirs.</li>
+          <li>Return to KL for dinner, then transfer to the coach station for Singapore.</li>
+        </ul>
+        <div class="meals">
+          <span class="ml">Breakfast</span><span class="ml">Lunch · Banana Leaf, Melaka</span><span class="ml">Dinner · Indian</span>
+          <span class="ml">Coach Transfer</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- CROSSING -->
+    <section class="crossing reveal">
+      <div class="eyebrow">The Overland Crossing</div>
+      <h3>Kuala Lumpur to Singapore, by coach</h3>
+      <div class="route-line">
+        <span class="pin a">KL Coach Station</span>
+        <span class="dash"></span>
+        <span class="pin b">Singapore</span>
+      </div>
+      <p>An evening or overnight coach carries you across the peninsula. Have your passport ready for immigration clearance at the Malaysia–Singapore border before arriving the next morning.</p>
+    </section>
+
+    <!-- PART TWO -->
+    <div class="part-head sg-accent reveal">
+      <div class="eyebrow">Part Two — Singapore</div>
+      <h2>Singapore</h2>
+      <p class="sub">Three nights in the Lion City — the bayfront, futuristic gardens, heritage quarters and a full day on Sentosa Island.</p>
+      <div class="tagrow">
+        <span class="chip">3 Nights · B/fast</span>
+        <span class="chip">Gardens by the Bay</span>
+        <span class="chip">MBS SkyPark</span>
+        <span class="chip">Sentosa Cable Car</span>
+        <span class="chip">Wings of Time</span>
+      </div>
+    </div>
+
+    <div class="timeline sg">
+
+      <article class="day reveal">
+        <div class="day-head"><span class="day-code">DAY 05</span><span class="day-place">Arrival from KL</span></div>
+        <h3 class="day-title">Into the Lion City</h3>
+        <ul class="stops">
+          <li>Morning arrival from Kuala Lumpur; clear immigration at the Singapore border.</li>
+          <li>Transfer to the hotel, check in and refresh.</li>
+          <li>Evening <b>Marina Bay walking tour</b>.</li>
+          <li>Catch the free <b>Spectra Light &amp; Water Show</b> at Marina Bay Sands (8pm &amp; 9pm).</li>
+        </ul>
+        <div class="meals">
+          <span class="ml">Dinner · Indian</span>
+          <span class="ml stay">Overnight · Singapore</span>
+        </div>
+      </article>
+
+      <article class="day reveal">
+        <div class="day-head"><span class="day-code">DAY 06</span><span class="day-place">City Highlights</span></div>
+        <h3 class="day-title">Bay, Gardens & Heritage</h3>
+        <ul class="stops">
+          <li>Photo stop at <b>Merlion Park</b>, then the <b>Marina Bay Sands SkyPark</b> observation deck.</li>
+          <li><b>Gardens by the Bay</b> — the Cloud Forest and Flower Dome conservatories.</li>
+          <li><b>Chinatown</b> — Buddha Tooth Relic Temple and Pagoda Street.</li>
+          <li><b>Little India</b> — Sri Veeramakaliamman Temple, Tekka Centre and Mustafa Centre.</li>
+        </ul>
+        <div class="meals">
+          <span class="ml">Breakfast</span><span class="ml">Lunch · Indian</span><span class="ml">Dinner · Indian</span>
+          <span class="ml stay">Overnight · Singapore</span>
+        </div>
+      </article>
+
+      <article class="day reveal">
+        <div class="day-head"><span class="day-code">DAY 07</span><span class="day-place">Sentosa Island</span></div>
+        <h3 class="day-title">A day on Sentosa</h3>
+        <ul class="stops">
+          <li>Ride the <b>cable car from Mount Faber</b> across to Sentosa Island.</li>
+          <li><span class="opt">Option A</span> Universal Studios Singapore — a full day of movie-themed rides.</li>
+          <li><span class="opt">Option B</span> S.E.A. Aquarium + Adventure Cove Waterpark.</li>
+          <li>Beach time at Palawan or Siloso, then the <b>Wings of Time</b> night show (7:40 / 8:40pm).</li>
+        </ul>
+        <div class="meals">
+          <span class="ml">Breakfast</span><span class="ml">Lunch · Indian, Sentosa</span><span class="ml">Dinner · Indian</span>
+          <span class="ml stay">Overnight · Singapore</span>
+        </div>
+      </article>
+
+      <article class="day reveal">
+        <div class="day-head"><span class="day-code">DAY 08</span><span class="day-place">Shopping · Departure</span></div>
+        <h3 class="day-title">Last looks & farewell</h3>
+        <ul class="stops">
+          <li>Check out (luggage can be stored) and shop <b>Orchard Road</b> — ION, Ngee Ann City, Paragon.</li>
+          <li>Final souvenirs at the 24-hour <b>Mustafa Centre</b> in Little India.</li>
+          <li>Transfer to <b>Changi Airport</b>; if time allows, see the Rain Vortex at Jewel Changi.</li>
+          <li>Departure.</li>
+        </ul>
+        <div class="meals">
+          <span class="ml">Breakfast</span><span class="ml">Lunch · Indian</span><span class="ml">Airport Transfer</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- INCLUSIONS -->
+    <section class="panel reveal">
+      <div class="eyebrow">What's Included</div>
+      <h2>Your tour, covered</h2>
+      <p class="lede">Accommodation, transfers, sightseeing entries and meals across both legs of the journey.</p>
+      <div class="inc-grid">
+        <div>
+          <h3 class="kl-h">Kuala Lumpur Leg</h3>
+          <ul class="kl-list">
+            <li>3 nights at the KL hotel with daily breakfast</li>
+            <li>KLIA → hotel transfer via Putrajaya (30-min photo stop)</li>
+            <li>Half-day city tour + KL Tower Observation Deck, with lunch &amp; dinner</li>
+            <li>Full-day Genting tour via Batu Caves + 2-way cable car, with meals</li>
+            <li>Full-day Melaka tour with river cruise + banana-leaf lunch</li>
+            <li>Hotel → coach station transfer</li>
+            <li>Coach ticket: Kuala Lumpur → Singapore</li>
+            <li>3 days of English-speaking guide</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sg-h">Singapore Leg</h3>
+          <ul class="sg-list">
+            <li>3 nights in Singapore with daily breakfast</li>
+            <li>3 days of English-speaking guide (available)</li>
+            <li>Lunch &amp; dinner at Indian restaurants, with transfers</li>
+            <li>All sightseeing transfers included</li>
+            <li>Gardens by the Bay — Cloud Forest + Flower Dome</li>
+            <li>Marina Bay Sands SkyPark observation deck</li>
+            <li>Sentosa cable car</li>
+            <li>Wings of Time show</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="notes-sec reveal">
+      <div class="eyebrow">Before You Go</div>
+      <h2>Travel notes</h2>
+      <div class="notes">
+        <div class="note"><div class="k">Visa</div><div class="v">Singapore <b>e-Visa</b> required for Indian passport holders. Apply online ~30 days before travel.</div></div>
+        <div class="note"><div class="k">Currency</div><div class="v">Singapore Dollar (SGD). <b>1 SGD ≈ ₹62</b>. Cards widely accepted.</div></div>
+        <div class="note"><div class="k">Transport</div><div class="v">The <b>MRT</b> is fast and cheap. A Singapore Tourist Pass gives unlimited rides.</div></div>
+        <div class="note"><div class="k">Weather</div><div class="v">Hot &amp; humid year-round, <b>26–32°C</b>. Pack an umbrella for sudden rain.</div></div>
+        <div class="note"><div class="k">Language</div><div class="v"><b>English</b> is official and widely spoken across both cities.</div></div>
+        <div class="note"><div class="k">Power</div><div class="v"><b>Type G</b> (UK 3-pin), 230V. Carry a universal adapter.</div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="ft-route"><span class="a">Kuala Lumpur</span> → <span class="b">Singapore</span></span>
+      <span>7 Days · 6 Nights · 2 Cities</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      els.forEach(function(e){e.classList.add('in');});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}
+      });
+    },{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+</body>
+</html>
